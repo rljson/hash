@@ -1,6 +1,6 @@
 {
   "name": "@rljson/hash",
-  "version": "0.0.22",
+  "version": "0.0.23",
   "description": "Deeply apply hashes to JSON data",
   "homepage": "https://github.com/rljson/hash",
   "bugs": "https://github.com/rljson/hash/issues",
@@ -20,7 +20,8 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "pnpm test && vite build && tsc && cp README* dist && mkdir dist/src && cp src/example.ts dist/src",
+    "prebuild": "pnpm run test",
+    "build": "vite build && tsc && cp README* dist && mkdir dist/src && cp src/example.ts dist/src",
     "test": "vitest run --coverage && npm run lint",
     "prepublishOnly": "npm run build",
     "lint": "eslint",
