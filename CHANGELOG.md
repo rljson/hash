@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+### Type-only imports for types
+
+- `Json`, `JsonArray`, `JsonValue` and `ApplyConfig` are imported with
+  `type`. A package that compiles the sources of this one file by file —
+  as it does when it resolves `@rljson/hash` to a sibling checkout — no
+  longer fails to load them at runtime.
+
+### Tests before the build, not inside it
+
+- `pnpm run build` runs the tests through `prebuild` instead of starting
+  with `pnpm test`. `gg do publish` runs the tests itself, only where the
+  checks have not passed for the released state, builds with
+  `--config.enable-pre-post-scripts=false` and uploads with
+  `--ignore-scripts`, so a release no longer runs the whole test suite a
+  second time after the merge.
+
 ### The rljson DNA 0.4.0: docs language first, no prompts hook
 
 - `@rljson/dna-rljson` 0.4.0, on dna-gg 2.0: the guides and templates of the

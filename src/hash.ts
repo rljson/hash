@@ -3,9 +3,15 @@
 //
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
-import { copy, isBasicType, Json, JsonArray, JsonValue } from '@rljson/json';
+import {
+  copy,
+  isBasicType,
+  type Json,
+  type JsonArray,
+  type JsonValue,
+} from '@rljson/json';
 
-import { ApplyConfig, defaultApplyConfig } from './apply-config.ts';
+import { type ApplyConfig, defaultApplyConfig } from './apply-config.ts';
 import { floatRep } from './float-rep.ts';
 import { HashConfig } from './hash-config.ts';
 import { sha256Base64Url } from './sha256.ts';

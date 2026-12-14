@@ -1,4 +1,4 @@
-import { Json } from '@rljson/json';
+import type { Json } from '@rljson/json';
 
 import { Hash, hip, hsh } from './index.ts';
 
